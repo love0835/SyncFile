@@ -1,0 +1,4 @@
+PyQt6>=6.6
+paramiko>=3.4
+watchdog>=4.0
+pyinstaller>=6.3

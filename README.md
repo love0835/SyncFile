@@ -28,6 +28,8 @@ python run.py
 
 ## 打包成 exe
 
+### 方式 A：自己在 Windows 本機打包
+
 雙擊或於 `cmd` 中執行：
 
 ```bat
@@ -35,6 +37,18 @@ build.bat
 ```
 
 完成後會在 `dist\SyncFile.exe` 產出單檔可執行檔，直接雙擊即可使用，不需再裝 Python。
+
+### 方式 B：用 GitHub Actions 雲端打包（不用本機裝 Python）
+
+已內建 `.github/workflows/build-windows.yml`：每次 push 到任何分支都會在
+`windows-latest` runner 上自動執行 PyInstaller，打包完的 `SyncFile.exe` 會以
+**Artifact** 形式上傳。步驟：
+
+1. 將此 repo 推送到 GitHub。
+2. 開啟 repo → **Actions** 分頁 → 點最新一次 **Build Windows exe** 執行紀錄。
+3. 頁面最下方 **Artifacts** 區塊，下載 `SyncFile-windows.zip`，解壓縮即得 `SyncFile.exe`。
+4. 若要手動觸發一次新建置：Actions → Build Windows exe → **Run workflow**。
+5. 建立 git tag（例如 `v1.0.0`）再 push，同一份 exe 會自動附加到對應的 GitHub Release。
 
 ## 使用流程
 
